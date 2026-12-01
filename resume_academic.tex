@@ -4,6 +4,7 @@
 % A4 paper size by default, use 'letterpaper' for US letter
 % DRAFT (academic version) -- review copy; the original resume.tex is unchanged.
 \documentclass[9pt, letterpaper]{russell}
+\usepackage{needspace}
 
 
 % Configure page margins with geometry
@@ -97,6 +98,7 @@
 \input{cv_v2/publications.tex}
 \input{cv_v2/research.tex}
 \input{cv_v2/opensource.tex}
+\needspace{8\baselineskip}% keep the heading with its first entry
 \input{cv_v2/industry_short.tex}
 \input{cv_v2/awards.tex}
 \input{cv_v2/skills_short.tex}
