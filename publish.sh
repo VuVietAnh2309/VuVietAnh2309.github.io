@@ -9,9 +9,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 check() {
-  # The site build must parse every section, and both PDFs must compile without errors.
+  # The site build must parse every section, and every PDF the site serves must compile without errors.
   python3 site/build.py --out "${TMPDIR:-/tmp}/cv-site-check" >/dev/null
-  for f in resume resume_vi; do
+  for f in resume resume_vi resume_academic resume_industry; do
     xelatex -interaction=nonstopmode -halt-on-error "$f.tex" >/dev/null || {
       echo "✗ $f.tex does not compile -- see $f.log. Nothing was pushed."; return 1; }
   done
