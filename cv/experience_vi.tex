@@ -39,16 +39,34 @@
         \item {Triển khai phát hiện và sửa lỗi toàn diện cho nhiều khía cạnh ngôn ngữ: lỗi ngữ pháp, dùng từ sai, lỗi chính tả, lỗi collocation, lỗi sử dụng thành ngữ, độ phù hợp về từ vựng, từ nối câu, và lỗi cụm từ — giúp học viên nhận diện và sửa lỗi viết hiệu quả.}
         \item {Thiết kế các module rule-based cho việc khớp mẫu xác định, kết hợp với suy luận từ LLM cho các cấu trúc ngữ pháp phức tạp.}
         \item {Đạt điểm F0.5 khoảng 60\% trên tập kiểm thử riêng, cân bằng giữa precision và recall, ưu tiên precision để giảm thiểu sửa lỗi sai.}
-        \item {Xây dựng hạ tầng phục vụ chuẩn production theo best practice MLOps: đóng gói Docker, GitLab CI/CD cho kiểm thử và triển khai tự động, ArgoCD cho điều phối Kubernetes.}
-        \item {Triển khai chiến lược batching và caching request hiệu quả để tối ưu độ trễ suy luận của LLM, giảm chi phí tính toán đồng thời duy trì thông lượng cao.}
+        \item {Thiết kế khung đánh giá LLM-as-judge với bộ tiêu chí ngữ nghĩa tường minh — đúng ngữ pháp, giữ nguyên nghĩa, sửa tối thiểu, đúng loại lỗi và độ tự nhiên của câu đã sửa — dùng một LLM đánh giá chấm từng tiêu chí cho từng mẫu. Cách này cho tín hiệu chất lượng sát ngữ nghĩa hơn các chỉ số so khớp chuỗi (F0.5, BLEU), làm lộ các lỗi như sửa quá tay, diễn đạt lại lệch nghĩa và báo lỗi sai, và trực tiếp định hướng các vòng tinh chỉnh prompt và luật.}
+        \item {Xây dựng hạ tầng phục vụ chuẩn production theo best practice MLOps: vLLM làm backend suy luận LLM (continuous batching, PagedAttention) cho thông lượng cao và độ trễ thấp; đóng gói Docker; GitLab CI/CD cho kiểm thử và triển khai tự động; ArgoCD cho điều phối Kubernetes.}
+        \item {Bổ sung batching và caching request ở tầng ứng dụng trên vLLM để giảm thêm độ trễ đuôi và chi phí tính toán, giữ thông lượng cao khi lưu lượng học viên tăng đột biến.}
         \item {Triển khai hệ thống phục vụ hàng nghìn học viên mỗi ngày, hỗ trợ cải thiện kỹ năng viết qua việc sửa lỗi ngữ pháp và từ vựng theo thời gian thực.}
+      \end{cvitems}
+    }
+
+\vspace{8pt}
+
+  \cventry
+    {Dự án: Pipeline trích xuất từ vựng tiếng Trung}
+    {}
+    {
+      \begin{cvitems}
+        \item {Xây dựng dịch vụ AI end-to-end chuyển ảnh chứa chữ Trung thành dữ liệu từ vựng có cấu trúc với đầy đủ chú thích ngôn ngữ (giản thể/phồn thể, pinyin, từ loại, nghĩa song ngữ), phục vụ tạo flashcard và nội dung học ngôn ngữ.}
+        \item {Thiết kế pipeline 5 bước: PP-OCRv5 (phát hiện + nhận dạng chữ) $\rightarrow$ bộ làm sạch riêng (thứ tự đọc, gộp dòng, lọc theo độ tin cậy) $\rightarrow$ phân tích ngôn ngữ (tách từ jieba, pypinyin, opencc giản$\leftrightarrow$phồn, gán từ loại) $\rightarrow$ làm giàu bằng Qwen3.5-4B-Instruct-2507 tự host (phục vụ qua vLLM với continuous batching và PagedAttention) $\rightarrow$ bộ kiểm tra schema.}
+        \item {So sánh baseline VLM một bước (Qwen3.6-35B-A3B nhận thẳng ảnh) với pipeline hai bước OCR + LLM (PP-OCRv5 rồi Qwen3.5-4B-Instruct-2507). Cách hai bước nhận dạng chính xác hơn trên văn bản tiếng Trung dày đặc, độ trễ end-to-end thấp hơn, chi phí suy luận giảm đáng kể, và mỗi bước kiểm thử, thay thế được độc lập.}
+        \item {Áp dụng chiến lược LLM lai: thư viện xử lý phần xác định (tách từ, pinyin, chuyển phồn thể); LLM chỉ giải quyết những gì thư viện không làm được nếu thiếu ngữ cảnh — pinyin đa âm, ánh xạ phồn thể một-nhiều mơ hồ, và nghĩa song ngữ — giúp giảm token và tăng độ tin cậy.}
+        \item {Mã hoá các quy tắc ngôn ngữ tiếng Trung tường minh trong prompt (tách số từ và lượng từ, tách trợ từ, xử lý nhi hoá, giữ cụm cố định, quy ước địa danh) để tách lại các mục ghép một cách nhất quán.}
+        \item {Tối ưu bộ nhớ GPU trên PaddlePaddle bằng cách giới hạn tỉ lệ VRAM được cấp và đưa ảnh đầu vào về tối đa 1920px, giảm VRAM lúc rảnh từ $\sim$8.7\,GB xuống $\sim$600\,MB và đỉnh còn $\sim$2.4\,GB trên card 24\,GB.}
+        \item {Cài đặt bộ gom lô OCR bất đồng bộ trên hàng đợi asyncio, gom các request đồng thời thành lô GPU (tối đa 8 ảnh mỗi lượt, cửa sổ gom 50\,ms), tối đa thông lượng mà không chặn event loop.}
+        \item {Cung cấp hệ thống dưới dạng dịch vụ FastAPI (các endpoint predict, pipeline, health kèm Swagger UI) hỗ trợ nghĩa đa ngôn ngữ (vi, en, zh, ja, ko) và giao diện Streamlit cho phát triển; đóng gói Docker + NVIDIA Container Toolkit để triển khai GPU tái lập được.}
       \end{cvitems}
     }
 
 \end{cventries}
 
 \vspace{8pt}
-\newpage
 
 %---------------------------------------------------------
 \begin{cventries2}

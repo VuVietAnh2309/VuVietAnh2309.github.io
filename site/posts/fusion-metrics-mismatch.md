@@ -58,7 +58,7 @@ or from Python:
 import fusion_metrics as fm
 
 A, B, F = (fm.read_gray(p) for p in ("ir.png", "vi.png", "fused.png"))
-print(fm.evaluate(A, B, F, "ivif"))   # EN, SD, SF, MI, SCD, VIF, Qabf, SSIM
+print(fm.evaluate(A, B, F, "ivif"))   # EN, SD (Q_CI), SF, MI, SCD, VIF, Qabf, MS-SSIM
 ```
 
 If you report fusion results, say which implementation you used and in which value range the images were. That single sentence would make most of the tables in this field comparable.

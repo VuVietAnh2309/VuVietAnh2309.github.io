@@ -20,6 +20,7 @@
   ],
 
   "news": [
+    {"date": "2026-12", "text": {"en": "Released <a href=\"https://github.com/VuVietAnh2309/fusion-metrics/releases/tag/v1.5.0\">fusion-metrics v1.5.0</a> and <a href=\"https://vuvietanh2309.github.io/fusion-playground/\">Fusion Playground</a>, which builds fusion pipelines from blocks and scores them in the browser.", "vi": "Phát hành <a href=\"https://github.com/VuVietAnh2309/fusion-metrics/releases/tag/v1.5.0\">fusion-metrics v1.5.0</a> và <a href=\"https://vuvietanh2309.github.io/fusion-playground/\">Fusion Playground</a>: ghép pipeline hợp nhất ảnh từ các khối và chấm điểm ngay trên trình duyệt."}},
     {"date": "2026-11", "text": {"en": "Released <a href=\"https://github.com/VuVietAnh2309/fusion-metrics/releases/tag/v1.2.0\">fusion-metrics v1.2.0</a>: all 35 reference image-fusion metrics ported from MATLAB and verified.", "vi": "Phát hành <a href=\"https://github.com/VuVietAnh2309/fusion-metrics/releases/tag/v1.2.0\">fusion-metrics v1.2.0</a>: đủ 35 chỉ số đánh giá hợp nhất ảnh, chuyển từ MATLAB và đã kiểm chứng."}},
     {"date": "2026", "text": {"en": "🥈 2nd place (top-1 private test score) at the <strong>VLSP 2026</strong> ViTNumChart shared task on numerical reasoning over financial charts.", "vi": "🥈 Giải Nhì (điểm private test cao nhất) tại shared task ViTNumChart của <strong>VLSP 2026</strong> về suy luận số trên biểu đồ tài chính."}},
     {"date": "2026-08", "text": {"en": "Paper on lightweight facial expression recognition published in <a href=\"https://doi.org/10.1007/s12652-026-05116-0\">Springer JAIHC</a>.", "vi": "Bài báo về nhận diện biểu cảm khuôn mặt với mô hình nhẹ được công bố trên <a href=\"https://doi.org/10.1007/s12652-026-05116-0\">Springer JAIHC</a>."}},
@@ -95,6 +96,7 @@
       {"img": "https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24536175-blue", "url": "https://doi.org/10.5281/zenodo.24536175", "alt": "DOI"}
     ],
     "others": [
+      {"name": "fusion-playground", "url": "https://vuvietanh2309.github.io/fusion-playground/", "text": {"en": "fusion-metrics in the browser, no install", "vi": "fusion-metrics trên trình duyệt, không cần cài đặt"}},
       {"name": "pattlite-fer", "url": "https://github.com/VuVietAnh2309/pattlite-fer", "text": {"en": "Code for the JAIHC 2026 paper", "vi": "Mã nguồn bài báo JAIHC 2026"}},
       {"name": "corefusion-datasets", "url": "https://github.com/VuVietAnh2309/corefusion-datasets", "text": {"en": "Co-registered PET/SPECT/CT–MRI pairs", "vi": "Cặp ảnh PET/SPECT/CT–MRI đồng đăng ký"}},
       {"name": "vlsp2026-vitnumchart-poster", "url": "https://github.com/VuVietAnh2309/vlsp2026-vitnumchart-poster", "text": {"en": "VLSP 2026 poster (2nd place)", "vi": "Poster VLSP 2026 (giải Nhì)"}}
