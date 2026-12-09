@@ -50,7 +50,7 @@
         \item {Production service that, for every question of a Reading or Listening test, locates verbatim evidence in the passage or audio transcript (character offsets, millisecond timestamps), maps paraphrased keywords, and writes step-by-step teacher-style explanations for 28 IELTS question types, translated into 6 languages while preserving the quoted English.}
         \item {Two-phase LLM pipeline (LiteLLM + Instructor structured outputs): the LLM writes only prose under Pydantic schemas, while a registry of per-question-type configs, deterministic builders and a renderer own structure and Markdown, so output is stable and unit-testable (700+ tests).}
         \item {Listening path: Deepgram / ElevenLabs transcription with diarization and LLM speaker identification; audio clips cut on the utterance that holds the evidence, using provider word timings. FastAPI with Keycloak auth, rate limiting, Langfuse + Sentry/OpenTelemetry tracing and Prometheus metrics.}
-        \item {Lead engineer since Aug 2026 (main contributor): drove the expert-review quality round end to end (fixes re-verified on 133 real questions across all 28 types), built answer-consistency checks and prompt caching for the static prompt parts, and led the migration off the retiring Claude Sonnet 4.5. Co-developed the stateless TOEIC version (OCR for Parts 3, 4, 7, transcription, per-option evidence and explanations for Parts 1--7).}
+        \item {Developer since Aug 2026: worked through the expert-review quality round (fixes re-verified on 133 real questions across all 28 types), built answer-consistency checks and prompt caching for the static prompt parts, and migrated off the retiring Claude Sonnet 4.5. Co-developed the stateless TOEIC version (OCR for Parts 3, 4, 7, transcription, per-option evidence and explanations for Parts 1--7).}
       \end{cvitems}
     }
 
@@ -63,7 +63,7 @@
       \begin{cvitems}
         \item {Agentic tutor chatbot for IELTS, TOEIC and HSK learners: multimodal lesson Q\&A that sees the video slide at the learner's timestamp, Socratic hints that guide without revealing answers, and test feedback with action plans; SSE streaming in 5 languages.}
         \item {Architecture: intent classification and chain-of-thought routing to specialised agents (pydantic-ai, pydantic-graph), a retrieval data-gateway service, an offline video-frame pipeline (OCR + SSIM de-duplication), MongoDB / Redis memory, Langfuse prompt versioning and tracing, LLM traffic through a LiteLLM gateway.}
-        \item {Lead engineer since the Jul 2026 handover: designed and shipped automatic failover from the LiteLLM gateway to the provider API, per-request model override and reasoning-effort routing to migrate models without redeploys, hardened service startup, and re-platformed the retrieval service off the decommissioned OpenSearch cluster.}
+        \item {Developer since the Jul 2026 handover: built automatic failover from the LiteLLM gateway to the provider API, per-request model override and reasoning-effort routing to migrate models without redeploys, hardened service startup, and re-platformed the retrieval service off the decommissioned OpenSearch cluster.}
       \end{cvitems}
     }
 
