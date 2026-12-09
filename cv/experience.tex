@@ -29,13 +29,41 @@
 \vspace{10pt}
 
   \cventry
-    {Project: English Lexical Grammar (ELG) Correction System}
+    {Project: English Grammar \& Lexical Assessment (EGL) System}
     {}
     {
       \begin{cvitems}
-        \item {Hybrid grammar correction combining rule-based modules with LLMs, covering grammar, vocabulary misuse, spelling, collocations, idioms, linking devices and phrase usage. F0.5 $\sim$ 60\% on private test sets, tuned for precision.}
+        \item {IELTS-aligned assessment of Grammar and Lexical Resource: band score (0--9) with sub-scores for range, sophistication, collocation \& idiom and control \& accuracy, plus word-level error spans with corrections and explanations, including Vietnamese L1-transfer errors.}
+        \item {Hybrid detection combining rule-based modules (VnERRANT) with LLMs across grammar, word choice, spelling, collocations, idioms and linking devices. F0.5 $\sim$ 60\% on private test sets, tuned for precision.}
         \item {Designed an LLM-as-judge evaluation with an explicit rubric (correctness, meaning preservation, minimal edits, error-type accuracy, naturalness) that surfaced over-correction and paraphrasing drift beyond F0.5/BLEU and guided prompt and rule iterations.}
-        \item {Served on vLLM (continuous batching, PagedAttention) with application-level batching and caching, Docker, GitLab CI/CD and ArgoCD; supports thousands of students daily.}
+        \item {Serving: vLLM with LoRA adapters for the corrector and explainer, Gemini for the other workflow nodes, and companion microservices (topic-specific words, collocations, linking devices, complex structures); input validation, Prometheus metrics, GitLab CI/CD and ArgoCD. Supports thousands of students daily.}
+      \end{cvitems}
+    }
+
+\vspace{10pt}
+
+  \cventry
+    {Project: Evidence Extraction \& Explanation Service (IELTS / TOEIC)}
+    {}
+    {
+      \begin{cvitems}
+        \item {Production service that, for every question of a Reading or Listening test, locates verbatim evidence in the passage or audio transcript (character offsets, millisecond timestamps), maps paraphrased keywords, and writes step-by-step teacher-style explanations for 28 IELTS question types, translated into 6 languages while preserving the quoted English.}
+        \item {Two-phase LLM pipeline (LiteLLM + Instructor structured outputs): the LLM writes only prose under Pydantic schemas, while a registry of per-question-type configs, deterministic builders and a renderer own structure and Markdown, so output is stable and unit-testable (700+ tests).}
+        \item {Listening path: Deepgram / ElevenLabs transcription with diarization and LLM speaker identification; audio clips cut on the utterance that holds the evidence, using provider word timings. FastAPI with Keycloak auth, rate limiting, Langfuse + Sentry/OpenTelemetry tracing and Prometheus metrics.}
+        \item {Owned the service from Aug 2026: resolved expert-review findings (re-verified on 133 real questions across all 28 types), added answer-consistency checks and prompt caching for the static prompt parts, and migrated off the retiring Claude Sonnet 4.5. Co-developed the stateless TOEIC version (OCR for Parts 3, 4, 7, transcription, per-option evidence and explanations for Parts 1--7).}
+      \end{cvitems}
+    }
+
+\vspace{10pt}
+
+  \cventry
+    {Project: Learning Assistant -- Agentic AI Tutor (Teacher Bee AI)}
+    {}
+    {
+      \begin{cvitems}
+        \item {Agentic tutor chatbot for IELTS, TOEIC and HSK learners: multimodal lesson Q\&A that sees the video slide at the learner's timestamp, Socratic hints that guide without revealing answers, and test feedback with action plans; SSE streaming in 5 languages.}
+        \item {Architecture: intent classification and chain-of-thought routing to specialised agents (pydantic-ai, pydantic-graph), a retrieval data-gateway service, an offline video-frame pipeline (OCR + SSIM de-duplication), MongoDB / Redis memory, Langfuse prompt versioning and tracing, LLM traffic through a LiteLLM gateway.}
+        \item {Took ownership after the Jul 2026 handover: automatic fallback to the provider API when the LiteLLM gateway fails, per-request model override and reasoning-effort routing for model migration, startup resilience, and removal of the decommissioned OpenSearch dependency from the retrieval service.}
       \end{cvitems}
     }
 

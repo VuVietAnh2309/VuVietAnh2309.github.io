@@ -1,0 +1,70 @@
+%-------------------------------------------------------------------------------
+%    SECTION TITLE
+%-------------------------------------------------------------------------------
+\cvsection{RESEARCH EXPERIENCE}
+
+% Helper: nice group header with a LEFT blue note chip.
+\newcommand{\cvgroupheader}[2]{%
+  \vspace{0.6em}%
+  \noindent
+  \colorbox{black!5}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\colorbox{blue!10}{\strut\ \textcolor{blue}{\footnotesize\textbf{#2}}\ }}\hspace{0.8em}%
+      {\large\textbf{#1}}%
+    }%
+  }\\[-0.2em]
+}
+
+% ========================= MACHINE LEARNING GROUP =========================
+\cvgroupheader{Machine Learning \& Ensemble Learning}{Student Research with Dr. Kate Han and Dr. Thanh Nguyen -- March 2023 to Present}
+\begin{cventries}
+
+  \cventry
+    {VISTA: Surrogate-Assisted Ensemble Selection in Multiple Layers Ensemble Systems -- \emph{IEEE CEC 2024} (Published)}
+    {}
+    {
+      \begin{cvitems}
+        \item {Proposed VISTA, combining a Variable-Length Genetic Algorithm with an LSTM-based surrogate that maps variable-length encodings to fixed-size representations for fitness prediction in Multiple Layers Ensemble Systems.}
+        \item {Outperformed benchmark algorithms on 15 popular datasets.}
+      \end{cvitems}
+    }
+
+\end{cventries}
+
+\vspace{4pt}
+
+% ===================== COMPUTER VISION GROUP =====================
+\cvgroupheader{Computer Vision \& Deep Learning}{Student Research with Assoc.Prof. Pham Van Hai \& Dr. Pham Danh Tuyen -- Sep 2023 to Present}
+\begin{cventries}
+
+  \cventry
+    {Lightweight Attention-Based CNN for Facial Expression Recognition -- \emph{J. Ambient Intell. Humaniz. Comput.} (Published, 2026)}
+    {}
+    {
+      \begin{cvitems}
+        \item {Lightweight FER model for edge devices: truncated MobileNetV2 backbone, a Patch Extraction Block for local features under occlusion and pose variation, and a self-attention classifier.}
+        \item {Competitive results on RAF-DB, FER2013, FERPlus and a custom real-world dataset with occlusion and pose variations.}
+      \end{cvitems}
+    }
+
+\end{cventries}
+
+\vspace{4pt}
+
+% ===================== MEDICAL IMAGE FUSION GROUP =====================
+\cvgroupheader{Multimodal Medical Image Fusion}{Student Research with Dr. Dinh Phu Hung -- 2026 to Present}
+\begin{cventries}
+
+  \cventry
+    {CoRe-Fusion: Training-Free Multimodal Medical Image Fusion (Under review)}
+    {}
+    {
+      \begin{cvitems}
+        \item {Training-free PET/SPECT--MRI/CT fusion; curated co-registered brain datasets and an external PET--CT cohort.}
+        \item {Benchmarked 11 state-of-the-art methods on shared objective metrics, released as the fusion-metrics library.}
+      \end{cvitems}
+    }
+
+\end{cventries}
+
+

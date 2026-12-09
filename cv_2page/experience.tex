@@ -1,0 +1,123 @@
+\cvsection{WORK EXPERIENCE}
+
+\begin{cventries2}
+
+%---------------------------------------------------------
+  \cventrynew
+  {Prep Education, \textnormal{\textit{AI Engineer} | Hanoi}}
+  {Oct 2025 -- Present}
+  {}
+
+\end{cventries2}
+
+\vspace{-10pt}
+
+\begin{cventries}
+
+  \cventry
+    {Project: Automated Essay Scoring System (AES) for Writing and Speaking}
+    {}
+    {
+      \begin{cvitems}
+        \item {Developed an AI-powered Automated Essay Scoring (AES) system for IELTS Writing Task 1 \& 2 and Speaking, deployed in production for real-time scoring.}
+        \item {AES FOR SPEAKING: ML scoring integrated with APA (pronunciation and fluency), GEC (grammatical error correction) and Dify (lexical diversity). Accuracy ±0.5 $\sim$ 82\%, QWK and PCC $\sim$ 90\%.}
+        \item {AES FOR WRITING: trained cross-prompt scoring models -- PANN (DeBERTa-V3 base, 189M parameters) and a quantized T5 (120M). Accuracy ±0.5 $\sim$ 85\% (Wt1) and $\sim$ 87\% (Wt2); Accuracy ±1 $\sim$ 98\%.}
+        \item {End-to-end MLOps: Docker $\rightarrow$ GitLab CI/CD $\rightarrow$ ArgoCD on Kubernetes, with dynamic batching and request queuing for thousands of concurrent assessments.}
+      \end{cvitems}
+    }
+
+\vspace{10pt}
+
+  \cventry
+    {Project: English Lexical Grammar (ELG) Correction System}
+    {}
+    {
+      \begin{cvitems}
+        \item {Hybrid grammar correction combining rule-based modules with LLMs, covering grammar, vocabulary misuse, spelling, collocations, idioms, linking devices and phrase usage. F0.5 $\sim$ 60\% on private test sets, tuned for precision.}
+        \item {Designed an LLM-as-judge evaluation with an explicit rubric (correctness, meaning preservation, minimal edits, error-type accuracy, naturalness) that surfaced over-correction and paraphrasing drift beyond F0.5/BLEU and guided prompt and rule iterations.}
+        \item {Served on vLLM (continuous batching, PagedAttention) with application-level batching and caching, Docker, GitLab CI/CD and ArgoCD; supports thousands of students daily.}
+      \end{cvitems}
+    }
+
+\vspace{10pt}
+
+  \cventry
+    {Project: Chinese Vocabulary Extraction Pipeline}
+    {}
+    {
+      \begin{cvitems}
+        \item {End-to-end service turning images of Chinese text into structured vocabulary (simplified/traditional, pinyin, POS, bilingual definitions): PP-OCRv5 $\rightarrow$ cleaner $\rightarrow$ jieba/pypinyin/opencc analysis $\rightarrow$ self-hosted Qwen3.5-4B-Instruct-2507 on vLLM $\rightarrow$ schema validator.}
+        \item {Benchmarked against a single-stage VLM (Qwen3.6-35B-A3B on the raw image): the two-stage OCR + LLM pipeline gave higher accuracy on dense text, lower latency and much lower cost; the LLM only resolves what libraries cannot (polyphonic pinyin, ambiguous traditional forms, definitions).}
+        \item {Cut idle VRAM from $\sim$8.7\,GB to $\sim$600\,MB (peak $\sim$2.4\,GB) and added an async OCR batcher (up to 8 images per pass, 50\,ms window); FastAPI service packaged with Docker + NVIDIA Container Toolkit.}
+      \end{cvitems}
+    }
+
+\end{cventries}
+
+\vspace{12pt}
+
+%---------------------------------------------------------
+\begin{cventries2}
+
+  \cventrynew
+  {Vietsens Technology Group, \textnormal{\textit{AI Engineer} | Hanoi}}
+  {Oct 2024 -- Sep 2025}
+  {}
+
+\end{cventries2}
+
+\vspace{-10pt}
+
+\begin{cventries}
+
+  \cventry
+    {Project: AI Healthcare Assistant for Hospital Management}
+    {}
+    {
+      \begin{cvitems}
+        \item {Developed an AI-integrated solution deployed within the National Hospital Management Software, adopted by Bach Mai Hospital.}
+        \item {Built LLM-based agents and modules for patient data analysis, case management, medical history inquiry and initial diagnosis support, integrated with the hospital information system (HIS).}
+      \end{cvitems}
+    }
+
+\vspace{10pt}
+
+  \cventry
+    {Project: Prescription Recommendation and Conflict Detection System}
+    {}
+    {
+      \begin{cvitems}
+        \item {Predictive system suggesting medications from electronic health records with classical classifiers (Decision Trees, Random Forests, SVM).}
+        \item {Integrated LLMs to detect duplicate active ingredients and potential drug-drug interactions, helping reduce prescription errors.}
+      \end{cvitems}
+    }
+
+\end{cventries}
+
+\vspace{12pt}
+
+%---------------------------------------------------------
+\begin{cventries2}
+
+  \cventrynew
+  {FPT Information System Company, \textnormal{\textit{AI Engineer Intern} | Hanoi}}
+  {Aug 2023 -- May 2024}
+  {}
+
+\end{cventries2}
+
+\vspace{-10pt}
+
+\begin{cventries}
+
+  \cventry
+    {Projects: OCR for Financial Report Recognition; Image Captioning}
+    {}
+    {
+      \begin{cvitems}
+        \item {Extracted key information from bank financial reports with PaddleOCR, Tesseract and TrOCR, LayoutLMv3 for tables and key-value pairs, image pre-processing and a Regex + NER post-processing pipeline.}
+        \item {Image captioning with CNN and Transformer models using attention mechanisms.}
+      \end{cvitems}
+    }
+
+\end{cventries}
