@@ -21,6 +21,9 @@ site/build.py  reads resume(.vi).tex + cv/*.tex  ──► HTML site ──┘
 
 - `resume*.tex` – entry points; each `\input`s its sections in order. Class: `russell.cls`.
 - `cv/` – sections of the full CV (`*_vi.tex` = Vietnamese). `cv_v2/` – shorter sections for the 2-page versions.
+- Frozen versions, kept as they were before the 3-page rewrite (not built by CI, not on the site):
+  `resume_full.tex` → `cv_full/` (4-page English, 2026-12-09), `resume_vi_full.tex` → `cv_vi_full/` (5-page
+  Vietnamese), `resume_2page.tex` → `cv_2page/`. `publish.sh` still compile-checks them.
 - `site/` – `build.py` turns the CV sections into the website (`template.html`, `style.css`, `portfolio.py`,
   `content.json`, `posts/`).
 - `.github/workflows/deploy.yml` – compiles the four PDFs, builds the site, deploys to Pages.
