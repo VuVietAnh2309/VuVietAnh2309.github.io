@@ -26,7 +26,8 @@ site/build.py  reads resume(.vi).tex + cv/*.tex  ──► HTML site ──┘
   Vietnamese), `resume_2page.tex` → `cv_2page/`. `publish.sh` still compile-checks them.
 - `site/` – `build.py` turns the CV sections into the website (`template.html`, `style.css`, `portfolio.py`,
   `content.json`, `posts/`).
-- `.github/workflows/deploy.yml` – compiles the four PDFs, builds the site, deploys to Pages.
+- `.github/workflows/deploy.yml` – compiles the four PDFs, builds the site, deploys to Pages. On pull requests it
+  only runs the build (compile check); nothing is deployed until the change is on `main`.
 - `private/` (git-ignored) – phone and address; only used for local PDFs, never published.
 
 ## Edit & publish
@@ -34,7 +35,7 @@ site/build.py  reads resume(.vi).tex + cv/*.tex  ──► HTML site ──┘
 ```bash
 ./publish.sh               # compile-check every PDF + the site, then commit and push (site updates in ~2 min)
 ./publish.sh "message"     # same, with your own commit message
-./publish.sh --watch       # auto-publish 30 s after you stop editing a .tex file
+./publish.sh --watch       # auto-publish 30 s after you stop editing resume.tex, resume_vi.tex or cv/*.tex
 ```
 
 Build locally without publishing:

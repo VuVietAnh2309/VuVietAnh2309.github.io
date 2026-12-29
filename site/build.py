@@ -133,6 +133,7 @@ def split_items(s: str) -> list[str]:
 SIMPLE_WRAP = {
     "textbf": ("<strong>", "</strong>"), "bf": ("<strong>", "</strong>"),
     "textit": ("<em>", "</em>"), "emph": ("<em>", "</em>"), "it": ("<em>", "</em>"),
+    "textsuperscript": ("<sup>", "</sup>"), "texttt": ("<code>", "</code>"),
     "underline": ("", ""), "textnormal": ("", ""), "strut": ("", ""),
     "footnotesize": ("", ""), "large": ("", ""), "small": ("", ""),
 }
@@ -142,7 +143,7 @@ MATH = {
 }
 SYMBOLS = {
     r"\&": "&amp;", r"\%": "%", r"\_": "_", r"\#": "#", r"\$": "$",
-    r"\,": "&#8239;", r"\ ": " ", r"\newline": "<br>", r"\\": "<br>",
+    r"\,": "&#8239;", r"\ ": " ", r"\newline": "<br>", r"\\": "<br>", r"\ldots": "…",
 }
 
 
